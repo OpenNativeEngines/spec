@@ -53,14 +53,26 @@ class Descriptions(unittest.TestCase):
             self.assertIsInstance(choices, list)
             self.assertTrue(choices)
             self.assertEqual(len(choices), len(set(choices)))
-            self.assertIs(type(option["default"]), type(OPTION_DEFAULTS[key]))
-            self.assertEqual(option["default"], OPTION_DEFAULTS[key])
+            default = option["default"]
+            self.assertIs(type(default), type(OPTION_DEFAULTS[key]))
+            if key != "dit_precision" or "BF16" in choices:
+                self.assertEqual(default, OPTION_DEFAULTS[key])
             if key == "low_vram":
                 self.assertTrue(all(type(value) is bool for value in choices))
             else:
                 self.assertLessEqual(set(choices), set(FIELDS[key]["enum"]))
-            if option["default"] is not None:
-                self.assertIn(option["default"], choices)
+            if default is not None:
+                self.assertIn(default, choices)
+
+    def test_dit_without_bf16_uses_a_declared_default(self):
+        audio = read(DESCRIPTIONS / "options.json")["operations"]["generate_audio"]
+        dit = audio["options"]["dit_precision"]
+        dit["values"] = ["8-bit", "4-bit"]
+        dit["default"] = "8-bit"
+        self.check_audio(audio)
+        dit["default"] = "BF16"
+        with self.assertRaises(AssertionError):
+            self.check_audio(audio)
 
     def test_matrix_is_current(self):
         matrix = (ROOT / "COMPATIBILITY.md").read_text(encoding="utf-8")

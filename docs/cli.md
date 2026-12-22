@@ -81,14 +81,28 @@ Use the input key or flag as `field`, or `null` for a general failure.
 Give a specific reason and a concrete recovery step. Branch on `code`, never
 the wording. [Examples](../examples/errors.json) pair each call with its stdout.
 
+Report the first failure in the following order. Skip stages that the call
+does not request. If several fields fail at one stage, name any one of them.
+
+1. Recognize the command and parse the flags and their values.
+2. Check the generation opt-in, then the remaining required arguments.
+3. Read the request and resolve its mode. A known but unsupported mode
+   such as `replay` fails before validation of mode-specific fields.
+4. Validate all request fields and values before testing option support.
+5. Check the output destination for generation, then the model files,
+   model-dependent input limits and finally the device.
+
+For example, `check --device Vulkan99 --model missing` reports the missing
+model before attempting a device probe.
+
 | Exit | Code | When and how to recover |
 | --- | --- | --- |
 | 2 | `draft_required` | Missing generation opt-in. Pass `--draft` explicitly. |
-| 2 | `invalid_request` | Fix malformed JSON, unknown fields, missing arguments, types or bounds. |
+| 2 | `invalid_request` | Fix malformed JSON, unknown fields, missing arguments, types or bounds. For a missing, unreadable or oversized request file, report `--request` as the field. |
 | 2 | `unsupported_operation` | Choose an engine declaring this operation. |
 | 2 | `unsupported_option` | A known check, mode, option, value or combination is unavailable. Select a matching declaration or change the request explicitly. |
 | 3 | `device_unavailable` | Check the device name, driver and compute support. |
-| 4 | `model_missing` | A supplied path or required file is absent. Supply a complete local checkpoint. |
+| 4 | `model_missing` | The model directory or a required model file is absent. Supply a complete local checkpoint. |
 | 4 | `model_invalid` | Check permissions, file integrity, format and revision. |
 | 5 | `output_failed` | Choose a fresh writable destination or check audio data. |
 | 6 | `inference_failed` | Check diagnostics and device resources. |

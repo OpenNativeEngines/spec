@@ -1,10 +1,26 @@
 {
+  "check --request missing.json": {
+    "available": false,
+    "error": {
+      "code": "invalid_request", "field": "--request",
+      "message": "The request file does not exist.",
+      "hint": "Pass a readable local JSON file up to 4 MiB to --request."
+    }
+  },
   "check --model missing": {
     "available": false,
     "error": {
       "code": "model_missing", "field": "--model",
       "message": "No checkpoint was found in the selected directory.",
       "hint": "Point --model at a local copy of the revision listed by describe."
+    }
+  },
+  "check --device Vulkan99 --model missing": {
+    "available": false,
+    "error": {
+      "code": "model_missing", "field": "--model",
+      "message": "The model directory is missing. The device was not probed.",
+      "hint": "Supply a complete local checkpoint and repeat the check."
     }
   },
   "check --model wrong-revision": {

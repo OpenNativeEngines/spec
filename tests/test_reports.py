@@ -31,7 +31,9 @@ class Reports(unittest.TestCase):
     def test_failure_reports(self):
         examples = read(EXAMPLES / "errors.json")
         expected = {
+            "check --request missing.json": ("invalid_request", "--request"),
             "check --model missing": ("model_missing", "--model"),
+            "check --device Vulkan99 --model missing": ("model_missing", "--model"),
             "check --model wrong-revision": ("model_invalid", "--model"),
             "check --device Vulkan99": ("device_unavailable", "--device"),
             "check --request examples/invalid-duration.json": ("invalid_request", "duration_seconds"),

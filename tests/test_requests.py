@@ -98,6 +98,10 @@ class TextRequests(unittest.TestCase):
         request = {"mode": "unknown", "caption": "Piano"}
         self.assertEqual(problem(request, {}), ("invalid_request", "mode"))
 
+    def test_invalid_values_precede_unsupported_options(self):
+        request = {"caption": "Piano", "dit_precision": "4-bit", "bpm": 0}
+        self.assertEqual(problem(request, {}), ("invalid_request", "bpm"))
+
     def test_valid_boundaries(self):
         for n in range(1, 769):
             request = {"caption": "Piano", "duration_seconds": n * Decimal("0.04")}

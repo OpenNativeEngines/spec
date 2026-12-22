@@ -10,7 +10,10 @@
     "caption": {"type": "string", "pattern": "[^ \\t\\r\\n]", "description": "At most 4000 UTF-8 bytes together with lyrics."},
     "lyrics": {"type": "string", "default": ""},
     "language": {"type": "string", "description": "Two lowercase ASCII letters with lyrics, otherwise zxx."},
-    "duration_seconds": {"type": "number", "minimum": 0.04, "maximum": 30.72, "multipleOf": 0.04, "default": 30},
+    "duration_seconds": {
+      "type": "number", "minimum": 0.04, "maximum": 30.72, "multipleOf": 0.04, "default": 30,
+      "description": "Use exact decimal arithmetic for the 0.04-second grid. Binary floating-point division can reject valid durations such as 0.28 seconds (7 frames)."
+    },
     "bpm": {"type": "integer", "minimum": 1, "maximum": 300, "default": 120},
     "keyscale": {"type": "string", "minLength": 1, "maxLength": 32, "not": {"pattern": "[\\r\\n]"}, "default": "C major"},
     "timesignature": {"type": "integer", "minimum": 1, "maximum": 16, "default": 4},

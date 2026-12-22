@@ -65,13 +65,15 @@ These are additional top-level request fields. Only use a field listed in
 
 | Key | Display name | Allowed values | When omitted |
 | --- | --- | --- | --- |
-| `dit_precision` | DiT precision | `"BF16"`, `"8-bit"`, `"4-bit"` | BF16 if selectable |
+| `dit_precision` | DiT precision | `"BF16"`, `"8-bit"`, `"4-bit"` | BF16 if offered, otherwise the declared default |
 | `low_vram` | Low VRAM | `true`, `false` | Off |
 | `language_model_quantization` | Language model quantization | `"8-bit"`, `"4-bit"` | Use the model as supplied |
 
 Each entry declares `name`, `status: "draft"`, a nonempty `values` array
-of supported choices and `default`. The latter is `null` for no quantization
-override. A missing entry leaves that part of the engine fixed.
+of supported choices and `default`. The default must be in `values`, except
+that language model quantization uses `null` for no override. A DiT declaration
+that includes `"BF16"` must use it as its default. A missing entry leaves
+that part of the engine fixed.
 DiT precision selects diffusion transformer weight storage. Language model
 quantization affects only that model. Low VRAM reduces resident device memory
 without changing either selection. Never infer one choice from another.
