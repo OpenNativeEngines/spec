@@ -48,7 +48,7 @@ def invalid_field(request):
 
 def problem(request, options):
     if not isinstance(request, dict):
-        return "invalid_request", None
+        return "invalid_request", "--request"
     if request.get("mode") == "replay":
         return "unsupported_option", "mode"
     field = invalid_field(request)
@@ -116,7 +116,9 @@ class TextRequests(unittest.TestCase):
         for text in ('{"caption":"a","caption":"b"}', '{"bpm":NaN}', '{"seed":Infinity}'):
             with self.assertRaises(ValueError):
                 parse(text)
-        self.assertEqual(problem([], {}), ("invalid_request", None))
+        for value in (None, [], "piano", 1, True):
+            with self.subTest(value=value):
+                self.assertEqual(problem(value, {}), ("invalid_request", "--request"))
         self.assertEqual(problem({}, {}), ("invalid_request", "caption"))
         vocal = {"caption": "A", "lyrics": "B"}
         self.assertEqual(problem(vocal, {}), ("invalid_request", "language"))

@@ -14,6 +14,14 @@ class RequestSchema(unittest.TestCase):
         for caption in ("Piano", " 夜 ", "\nA"):
             self.assertRegex(caption, pattern)
 
+    def test_keyscale_is_a_single_line_with_length_bounds(self):
+        keyscale = FIELDS["keyscale"]
+        self.assertEqual((keyscale["minLength"], keyscale["maxLength"]), (1, 32))
+        forbidden = keyscale["not"]["pattern"]
+        self.assertNotRegex("D minor", forbidden)
+        for separator in ("\r", "\n"):
+            self.assertRegex(f"C{separator}major", forbidden)
+
     def test_lyrics_select_the_language_rule(self):
         schema = read(ROOT / "generate_audio.schema.json")
         self.assertEqual(schema["if"], {

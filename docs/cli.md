@@ -78,6 +78,9 @@ the same validation even if no earlier check ran.
 
 Return `{"available":false,"error":{"code":"…","field":"…","message":"…","hint":"…"}}`.
 Use the input key or flag as `field`, or `null` for a general failure.
+Use `--request` when the file is missing, unreadable, too large or does
+not contain exactly one UTF-8 JSON object with unique keys. Once the object
+is valid JSON, identify a missing, unknown or invalid member by its key.
 Give a specific reason and a concrete recovery step. Branch on `code`, never
 the wording. [Examples](../examples/errors.json) pair each call with its stdout.
 
@@ -98,7 +101,7 @@ model before attempting a device probe.
 | Exit | Code | When and how to recover |
 | --- | --- | --- |
 | 2 | `draft_required` | Missing generation opt-in. Pass `--draft` explicitly. |
-| 2 | `invalid_request` | Fix malformed JSON, unknown fields, missing arguments, types or bounds. For a missing, unreadable or oversized request file, report `--request` as the field. |
+| 2 | `invalid_request` | Fix the request file, malformed JSON, duplicate keys, unknown fields, missing arguments, types or bounds. |
 | 2 | `unsupported_operation` | Choose an engine declaring this operation. |
 | 2 | `unsupported_option` | A known check, mode, option, value or combination is unavailable. Select a matching declaration or change the request explicitly. |
 | 3 | `device_unavailable` | Check the device name, driver and compute support. |

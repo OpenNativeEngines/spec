@@ -8,7 +8,7 @@ Check columns list supported probes, never their results.
 
 | Engine · backend | Platform | Model | describe | check | Operations · WAV | Options |
 | --- | --- | --- | --- | --- | --- | --- |
-| [ace-music-flash-mlx](references/flash-mlx.json) · mlx [`c777785`](https://github.com/OpenNativeEngines/ace-music-flash-mlx/tree/c7777854b6911438493fd86f83e5b406329d7cdf) | macos-arm64 | ACE-Music/ACE-Music-V1-Flash · `24af681c` | yes | device, model, request | `generate_audio` (text) · s24le | — |
+| [ace-music-flash-mlx](references/flash-mlx.json) · mlx [`94a40aa`](https://github.com/OpenNativeEngines/ace-music-flash-mlx/tree/94a40aa9c49dc9c7cbb5aba2eca9edb9282c89cd) | macos-arm64 | ACE-Music/ACE-Music-V1-Flash · `24af681c` | yes | device, model, request | `generate_audio` (text) · s24le | — |
 | [ace-music-flash](references/flash-vulkan.json) · vulkan [`e7c507f`](https://github.com/OpenNativeEngines/ace-music-flash/tree/e7c507fe401262098e96adc219d119c42837139f) | windows-x64 | ACE-Music/ACE-Music-V1-Flash · `24af681c` | yes | device, model | `generate_audio` (replay, text) · f32le | — |
 
 ## Test data only · hypothetical responses

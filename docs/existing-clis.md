@@ -34,7 +34,7 @@ Its text mode supplies the defaults, units and bounds for this draft.
 
 ## Flash MLX
 
-The [pinned ONE CLI](https://github.com/OpenNativeEngines/ace-music-flash-mlx/blob/c7777854b6911438493fd86f83e5b406329d7cdf/docs/requests.md)
+The [pinned ONE CLI](https://github.com/OpenNativeEngines/ace-music-flash-mlx/blob/94a40aa9c49dc9c7cbb5aba2eca9edb9282c89cd/docs/requests.md)
 declares device, model and request checks and `generate_audio --draft` in text
 mode with stereo 48 kHz WAV (`s24le`). The [source record](../references/flash-mlx.json)
 retains the matrix fields from `describe`, using the keys of `checks` and
