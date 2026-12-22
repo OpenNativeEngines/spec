@@ -38,6 +38,9 @@ python3 -B -m unittest discover -s tests
 
 This checks positive and negative request examples, declarations, simulated
 reports and the exact generated matrix. It provides no hardware evidence.
+[CI](.github/workflows/spec.yml) runs the same tests on Linux with Python 3.9
+and 3.15 for pull requests targeting `main` and pushes to `main`.
+
 After editing [source records](references) or [example descriptions](examples/describe),
 regenerate the matrix with `python3 -B tests/matrix.py` and rerun the tests.
 
