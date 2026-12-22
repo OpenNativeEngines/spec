@@ -74,6 +74,14 @@ class Descriptions(unittest.TestCase):
         with self.assertRaises(AssertionError):
             self.check_audio(audio)
 
+    def test_mlx_source_matches_the_example_declaration(self):
+        source = read(SOURCES / "flash-mlx.json")
+        example = read(DESCRIPTIONS / "flash-mlx.json")
+        self.assertIs(source["has_describe"], True)
+        self.assertCountEqual(source["checks"], example["checks"])
+        for key in ("engine", "backend", "target", "model", "operations"):
+            self.assertEqual(source[key], example[key])
+
     def test_matrix_is_current(self):
         matrix = (ROOT / "COMPATIBILITY.md").read_text(encoding="utf-8")
         self.assertEqual(matrix, render(), "Run python3 -B tests/matrix.py after editing descriptions")

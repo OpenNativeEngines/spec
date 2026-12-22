@@ -34,19 +34,29 @@ Its text mode supplies the defaults, units and bounds for this draft.
 
 ## Flash MLX
 
-The [initial import](https://github.com/OpenNativeEngines/ace-music-flash-mlx/blob/f28258015967620a42495dfa571cd5861d68eb3d/src/lib.rs)
-uses `--models`, `--bits`, `--request`, `--out` and `--report` with a separate
-report file. `--self-test` prints a protocol identifier. It cannot establish
-device or model readiness. This snapshot has no shared discovery or check.
+The [pinned ONE CLI](https://github.com/OpenNativeEngines/ace-music-flash-mlx/blob/c7777854b6911438493fd86f83e5b406329d7cdf/docs/requests.md)
+declares device, model and request checks and `generate_audio --draft` in text
+mode with stereo 48 kHz WAV (`s24le`). The [source record](../references/flash-mlx.json)
+retains the matrix fields from `describe`, using the keys of `checks` and
+`modes` as names. The model revision is a declaration. No local model or
+device was checked.
 
-The [plan](https://github.com/OpenNativeEngines/ace-music-flash-mlx/blob/f28258015967620a42495dfa571cd5861d68eb3d/src/plan.rs)
-uses `duration` and a string meter. Other differences include a required
-64-bit seed, automatic planning, sampler-specific step counts and
-[24-bit PCM output](https://github.com/OpenNativeEngines/ace-music-flash-mlx/blob/f28258015967620a42495dfa571cd5861d68eb3d/src/audio.rs).
-Sending the piano JSON to that interface risks losing its duration.
-An implementation of the draft must honor the shared fields and defaults.
-`--bits` couples the language model and text encoders. It cannot stand in for
-an independent language model option, DiT precision or Low VRAM.
+To reproduce the comparison, set `mlx` to the executable built from that commit.
+Run these commands individually from the spec root.
+
+```sh
+"$mlx" describe
+"$mlx" check --request examples/piano.json             # 0, static, available null
+"$mlx" check --request examples/invalid-duration.json  # 2, invalid_request, duration_seconds
+"$mlx" check --request examples/precision.json         # 2, unsupported_option, dit_precision
+```
+
+The legacy desktop call uses `--models`, `--bits`, `--request`, `--out` and
+`--report` with automatic planning, `duration`, a string meter and a required
+64-bit seed. Its `--bits` couples the language model, drafter and text encoders.
+In the MLX draft, the checkpoint variant sets their precision together.
+DiT precision is fixed at BF16. The request offers no precision overrides
+or Low VRAM option.
 
 ## Text2midi cross-check
 
