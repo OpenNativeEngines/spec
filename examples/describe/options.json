@@ -1,0 +1,31 @@
+{
+  "engine": "example",
+  "backend": "test",
+  "target": "test-only",
+  "model": {"id": "test-model", "revision": "1"},
+  "default_device": "Test0",
+  "checks": {"device": "draft", "model": "draft", "request": "draft"},
+  "operations": {
+    "generate_audio": {
+      "status": "draft",
+      "opt_in": true,
+      "opt_in_flag": "--draft",
+      "modes": {"text": {}},
+      "options": {
+        "dit_precision": {
+          "name": "DiT precision", "status": "draft",
+          "values": ["BF16", "8-bit", "4-bit"], "default": "BF16"
+        },
+        "low_vram": {
+          "name": "Low VRAM", "status": "draft",
+          "values": [false, true], "default": false
+        },
+        "language_model_quantization": {
+          "name": "Language model quantization", "status": "draft",
+          "values": ["8-bit", "4-bit"], "default": null
+        }
+      },
+      "output": {"format": "wav", "encoding": "f32le", "sample_rate_hz": 48000, "channels": 2}
+    }
+  }
+}

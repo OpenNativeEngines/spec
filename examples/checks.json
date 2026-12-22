@@ -1,0 +1,17 @@
+{
+  "check": {
+    "available": true, "device": "Vulkan0", "model_verified": false, "request_check": "unchecked"
+  },
+  "check --model DIR": {
+    "available": true, "device": "Vulkan0", "model_verified": true, "request_check": "unchecked"
+  },
+  "check --request examples/piano.json": {
+    "available": null, "device": null, "model_verified": false, "request_check": "static"
+  },
+  "check --request examples/piano.json --device Metal": {
+    "available": true, "device": "Metal", "model_verified": false, "request_check": "static"
+  },
+  "check --request examples/piano.json --model DIR": {
+    "available": true, "device": "Vulkan0", "model_verified": true, "request_check": "verified"
+  }
+}

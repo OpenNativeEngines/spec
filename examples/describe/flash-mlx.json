@@ -1,0 +1,21 @@
+{
+  "engine": "ace-music-flash-mlx",
+  "backend": "mlx",
+  "target": "macos-arm64",
+  "model": {
+    "id": "ACE-Music/ACE-Music-V1-Flash",
+    "revision": "24af681c6be59f85cca8213a898de2e0b854ea04"
+  },
+  "default_device": "Metal",
+  "checks": {"device": "draft", "model": "draft", "request": "draft"},
+  "operations": {
+    "generate_audio": {
+      "status": "draft",
+      "opt_in": true,
+      "opt_in_flag": "--draft",
+      "modes": {"text": {}},
+      "options": {},
+      "output": {"format": "wav", "encoding": "s24le", "sample_rate_hz": 48000, "channels": 2}
+    }
+  }
+}

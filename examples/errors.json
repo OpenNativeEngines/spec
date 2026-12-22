@@ -1,0 +1,50 @@
+{
+  "check --model missing": {
+    "available": false,
+    "error": {
+      "code": "model_missing", "field": "--model",
+      "message": "No checkpoint was found in the selected directory.",
+      "hint": "Point --model at a local copy of the revision listed by describe."
+    }
+  },
+  "check --model wrong-revision": {
+    "available": false,
+    "error": {
+      "code": "model_invalid", "field": "--model",
+      "message": "The checkpoint does not match the declared revision.",
+      "hint": "Select the revision reported by describe and verify the local files."
+    }
+  },
+  "check --device Vulkan99": {
+    "available": false,
+    "error": {
+      "code": "device_unavailable", "field": "--device",
+      "message": "Vulkan99 could not run the compute probe.",
+      "hint": "Check the driver and select an installed Vulkan adapter with --device."
+    }
+  },
+  "check --request examples/invalid-duration.json": {
+    "available": false,
+    "error": {
+      "code": "invalid_request", "field": "duration_seconds",
+      "message": "0.05 seconds is not a whole number of 40 ms frames.",
+      "hint": "Use a multiple of 0.04 seconds from 0.04 through 30.72."
+    }
+  },
+  "check --request examples/precision.json": {
+    "available": false,
+    "error": {
+      "code": "unsupported_option", "field": "dit_precision",
+      "message": "This model does not offer DiT precision selection.",
+      "hint": "Choose a model advertising 4-bit DiT precision or remove dit_precision."
+    }
+  },
+  "generate_audio --model DIR --request examples/piano.json --output piano.wav": {
+    "available": false,
+    "error": {
+      "code": "draft_required", "field": "--draft",
+      "message": "generate_audio is a draft.",
+      "hint": "Pass --draft to opt into this call."
+    }
+  }
+}

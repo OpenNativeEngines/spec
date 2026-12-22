@@ -1,0 +1,10 @@
+{
+  "source": "https://github.com/OpenNativeEngines/ace-music-flash-mlx/tree/f28258015967620a42495dfa571cd5861d68eb3d",
+  "engine": "ace-music-flash-mlx",
+  "backend": "mlx",
+  "target": "macos-arm64",
+  "model": {"id": "ACE-Music/ACE-Music-V1-Flash", "revision": null},
+  "has_describe": false,
+  "checks": [],
+  "operations": {}
+}
