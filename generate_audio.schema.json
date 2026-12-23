@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ONE generate_audio · text · draft",
+  "description": "Check the selected declaration before using optional capabilities. Byte limits, integer spelling, duplicate keys and token counts are specified in docs/generate-audio.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["caption"],
+  "properties": {
+    "mode": {"enum": ["text"], "default": "text"},
+    "caption": {"type": "string", "pattern": "[^ \\t\\r\\n]", "description": "At most 4000 UTF-8 bytes together with lyrics."},
+    "lyrics": {"type": "string", "default": ""},
+    "language": {"type": "string", "description": "Two lowercase ASCII letters with lyrics, otherwise zxx."},
+    "duration_seconds": {
+      "type": "number", "minimum": 0.04, "maximum": 30.72, "multipleOf": 0.04, "default": 30,
+      "description": "Use exact decimal arithmetic for the 0.04-second grid. Binary floating-point division can reject valid durations such as 0.28 seconds (7 frames)."
+    },
+    "bpm": {"type": "integer", "minimum": 1, "maximum": 300, "default": 120},
+    "keyscale": {"type": "string", "minLength": 1, "maxLength": 32, "not": {"pattern": "[\\r\\n]"}, "default": "C major"},
+    "timesignature": {"type": "integer", "minimum": 1, "maximum": 16, "default": 4},
+    "seed": {"type": "integer", "minimum": 0, "maximum": 4294967295, "default": 0},
+    "steps": {"type": "integer", "minimum": 1, "maximum": 64, "default": 16},
+    "sampler": {"enum": ["midpoint", "euler", "ab3"], "default": "midpoint"},
+    "dit_precision": {"enum": ["BF16", "8-bit", "4-bit"], "title": "DiT precision"},
+    "low_vram": {"type": "boolean", "title": "Low VRAM"},
+    "language_model_quantization": {"enum": ["8-bit", "4-bit"], "title": "Language model quantization"}
+  },
+  "if": {"required": ["lyrics"], "properties": {"lyrics": {"minLength": 1}}},
+  "then": {"required": ["language"], "properties": {"language": {"pattern": "^[a-z]{2}$", "maxLength": 2}}},
+  "else": {"properties": {"language": {"const": "zxx", "default": "zxx"}}}
+}

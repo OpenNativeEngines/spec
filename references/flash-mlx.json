@@ -1,0 +1,22 @@
+{
+  "source": "https://github.com/OpenNativeEngines/ace-music-flash-mlx/tree/94a40aa9c49dc9c7cbb5aba2eca9edb9282c89cd",
+  "engine": "ace-music-flash-mlx",
+  "backend": "mlx",
+  "target": "macos-arm64",
+  "model": {
+    "id": "ACE-Music/ACE-Music-V1-Flash",
+    "revision": "24af681c6be59f85cca8213a898de2e0b854ea04"
+  },
+  "has_describe": true,
+  "checks": ["device", "model", "request"],
+  "operations": {
+    "generate_audio": {
+      "status": "draft",
+      "opt_in": true,
+      "opt_in_flag": "--draft",
+      "modes": {"text": {}},
+      "options": {},
+      "output": {"format": "wav", "encoding": "s24le", "sample_rate_hz": 48000, "channels": 2}
+    }
+  }
+}

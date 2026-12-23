@@ -1,0 +1,11 @@
+{
+  "operation": "generate_audio",
+  "status": "draft",
+  "mode": "text",
+  "revision": "24af681c6be59f85cca8213a898de2e0b854ea04",
+  "device": "Vulkan0",
+  "sample_frames": 480000,
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "encoding": "f32le"
+}
