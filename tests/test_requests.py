@@ -70,14 +70,21 @@ class TextRequests(unittest.TestCase):
 
     def test_same_piano_for_both_engines(self):
         request = read(EXAMPLES / "piano.json")
-        precision = read(EXAMPLES / "precision.json")
         for name in ("flash-vulkan", "flash-mlx"):
             audio = read(DESCRIPTIONS / f"{name}.json")["operations"]["generate_audio"]
             self.assertIsNone(problem(request, audio["options"]))
-            self.assertEqual(problem(precision, audio["options"]),
-                             ("unsupported_option", "dit_precision"))
             rate = audio["output"]["sample_rate_hz"]
             self.assertEqual(request["duration_seconds"] * rate, 480000)
+
+    def test_precision_request_needs_a_declaring_engine(self):
+        request = read(EXAMPLES / "precision.json")
+        for name, expected in (
+            ("flash-vulkan", ("unsupported_option", "dit_precision")),
+            ("flash-mlx", None),
+        ):
+            with self.subTest(name=name):
+                audio = read(DESCRIPTIONS / f"{name}.json")["operations"]["generate_audio"]
+                self.assertEqual(problem(request, audio["options"]), expected)
 
     def test_no_implicit_options(self):
         options = read(DESCRIPTIONS / "options.json")["operations"]["generate_audio"]["options"]
