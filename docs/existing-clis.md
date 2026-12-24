@@ -8,34 +8,35 @@ wire contract. All example reports are synthetic.
 
 ## Flash Vulkan
 
-The [pinned CLI](https://github.com/OpenNativeEngines/ace-music-flash/blob/9d0ba10bebd76dfa2fd3a0432421271c5d821c12/src/main.cpp)
-supports `describe`, `check [--device NAME] [--model DIR]` and
-`generate_audio --draft`. The [piano request](../examples/piano.json) is copied
-unchanged from [that commit](https://github.com/OpenNativeEngines/ace-music-flash/blob/9d0ba10bebd76dfa2fd3a0432421271c5d821c12/examples/piano.json).
-Its text mode supplies the defaults, units and bounds for this draft.
+The [pinned CLI](https://github.com/OpenNativeEngines/ace-music-flash/blob/863b7be6d7a4503d365d06418018d4e81e07e7d3/src/main.cpp)
+supports all three draft checks and `generate_audio --draft` with stereo
+48 kHz WAV (`f32le`). A request alone skips the device and checkpoint.
+Adding `--device` probes that adapter. Adding `--model` verifies the checkpoint,
+checks text token limits and probes the selected device (default `Vulkan0`).
 
-- [Discovery](https://github.com/OpenNativeEngines/ace-music-flash/blob/9d0ba10bebd76dfa2fd3a0432421271c5d821c12/src/describe.cpp)
-  already reports a draft operation, model revision, target, modes and output.
-  The new `checks`, `default_device` and per-operation `options` fields are absent.
-  `vulkan_compiled` describes a build. Radeon and GeForce validation is pending.
-- `check` defaults to `Vulkan0`. Success reports `available` and `model_verified`.
-  `check --request` returns `invalid_request` (exit 2). A client cannot substitute
-  `check --model` for request verification. Generation does validate its input.
-- [Legacy errors](https://github.com/OpenNativeEngines/ace-music-flash/blob/9d0ba10bebd76dfa2fd3a0432421271c5d821c12/docs/requests.md)
-  have `code` and `message`. Missing files use `model_invalid`. Unsupported
-  fields use `invalid_request`. Preserve these less specific errors when
-  adapting old reports. Never guess a more precise code from prose.
-- Read `f32le` from the description. The old generation report omits
-  `encoding`. Replay, `--mode replay` and `--latents` remain engine extensions.
-  A BF16 checkpoint does not imply a selectable DiT precision.
-- `--language-model` selects the `lm` (default), `lm-int8` or `lm-int4` folder
-  for `check` and `generate_audio`. Discovery lists these names in
-  `language_models`, outside `options`. The matrix therefore shows no option.
-  This flag is an engine extension. The request field
-  `language_model_quantization` is not supported.
-- The [legacy parser](https://github.com/OpenNativeEngines/ace-music-flash/blob/9d0ba10bebd76dfa2fd3a0432421271c5d821c12/src/request.cpp)
-  tolerates floating-point error up to 10⁻⁸ music frames. Use exact multiples
-  of 0.04 seconds for portable requests.
+Set `vulkan` to the executable built from that commit. Run each command
+from the spec root.
+
+```sh
+"$vulkan" describe
+"$vulkan" check --request examples/piano.json             # 0, static, available null
+"$vulkan" check --request examples/invalid-duration.json  # 2, invalid_request, duration_seconds
+"$vulkan" check --request examples/precision.json         # 2, unsupported_option, dit_precision
+```
+
+For text requests, omit `language_model_quantization` for `lm` or select
+`"8-bit"` for `lm-int8` or `"4-bit"` for `lm-int4`. The null default in
+[discovery](https://github.com/OpenNativeEngines/ace-music-flash/blob/863b7be6d7a4503d365d06418018d4e81e07e7d3/src/describe.cpp)
+means no override. An explicit JSON null is invalid. The legacy
+`--language-model` flag remains available. Supplying both selectors returns
+`invalid_request`, even when they agree. Valid `dit_precision` and `low_vram`
+selections return `unsupported_option`.
+
+[Replay, `--mode` and `--latents`](https://github.com/OpenNativeEngines/ace-music-flash/blob/863b7be6d7a4503d365d06418018d4e81e07e7d3/docs/requests.md)
+are Vulkan extensions. Replay uses no language model and rejects the
+quantization field. Clients upgrading from the previous pin should handle
+`model_missing` for absent files alongside `model_invalid` for damaged
+or incompatible checkpoints.
 
 ## Flash MLX
 
