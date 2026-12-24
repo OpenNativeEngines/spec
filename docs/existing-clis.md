@@ -13,6 +13,7 @@ supports all three draft checks and `generate_audio --draft` with stereo
 48 kHz WAV (`f32le`). A request alone skips the device and checkpoint.
 Adding `--device` probes that adapter. Adding `--model` verifies the checkpoint,
 checks text token limits and probes the selected device (default `Vulkan0`).
+The pinned build reports Radeon and GeForce validation as pending.
 
 Set `vulkan` to the executable built from that commit. Run each command
 from the spec root.
@@ -34,9 +35,8 @@ selections return `unsupported_option`.
 
 [Replay, `--mode` and `--latents`](https://github.com/OpenNativeEngines/ace-music-flash/blob/863b7be6d7a4503d365d06418018d4e81e07e7d3/docs/requests.md)
 are Vulkan extensions. Replay uses no language model and rejects the
-quantization field. Clients upgrading from the previous pin should handle
-`model_missing` for absent files alongside `model_invalid` for damaged
-or incompatible checkpoints.
+quantization field. Missing checkpoint files return `model_missing`.
+Damaged or incompatible checkpoints return `model_invalid`.
 
 ## Flash MLX
 
