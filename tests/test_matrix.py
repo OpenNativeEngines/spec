@@ -82,6 +82,19 @@ class Descriptions(unittest.TestCase):
         for key in ("engine", "backend", "target", "model", "operations"):
             self.assertEqual(source[key], example[key])
 
+    def test_vulkan_source_declares_request_checks_and_language_model_selection(self):
+        source = read(SOURCES / "flash-vulkan.json")
+        self.assertIs(source["has_describe"], True)
+        self.assertCountEqual(source["checks"], ["device", "model", "request"])
+        audio = source["operations"]["generate_audio"]
+        self.assertCountEqual(audio["modes"], ["text", "replay"])
+        self.assertEqual(audio["output"]["encoding"], "f32le")
+        options = audio["options"]
+        self.assertEqual(set(options), {"language_model_quantization"})
+        quantization = options["language_model_quantization"]
+        self.assertCountEqual(quantization["values"], ["8-bit", "4-bit"])
+        self.assertIsNone(quantization["default"])
+
     def test_matrix_is_current(self):
         matrix = (ROOT / "COMPATIBILITY.md").read_text(encoding="utf-8")
         self.assertEqual(matrix, render(), "Run python3 -B tests/matrix.py after editing descriptions")

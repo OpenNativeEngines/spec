@@ -9,7 +9,7 @@ Check columns list supported probes, never their results.
 | Engine · backend | Platform | Model | describe | check | Operations · WAV | Options |
 | --- | --- | --- | --- | --- | --- | --- |
 | [ace-music-flash-mlx](references/flash-mlx.json) · mlx [`2379ae8`](https://github.com/OpenNativeEngines/ace-music-flash-mlx/tree/2379ae88bb9a02c42881e4d0a6c725ecc1ef2191) | macos-arm64 | ACE-Music/ACE-Music-V1-Flash · `24af681c` | yes | device, model, request | `generate_audio` (text) · s24le | DiT precision (BF16, 8-bit, 4-bit) · default BF16<br>Low VRAM (false, true) · default false |
-| [ace-music-flash](references/flash-vulkan.json) · vulkan [`9d0ba10`](https://github.com/OpenNativeEngines/ace-music-flash/tree/9d0ba10bebd76dfa2fd3a0432421271c5d821c12) | windows-x64 | ACE-Music/ACE-Music-V1-Flash · `24af681c` | yes | device, model | `generate_audio` (replay, text) · f32le | — |
+| [ace-music-flash](references/flash-vulkan.json) · vulkan [`863b7be`](https://github.com/OpenNativeEngines/ace-music-flash/tree/863b7be6d7a4503d365d06418018d4e81e07e7d3) | windows-x64 | ACE-Music/ACE-Music-V1-Flash · `24af681c` | yes | device, model, request | `generate_audio` (replay, text) · f32le | Language model quantization (8-bit, 4-bit) · default as supplied |
 
 ## Test data only · hypothetical responses
 
