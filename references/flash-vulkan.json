@@ -1,5 +1,5 @@
 {
-  "source": "https://github.com/OpenNativeEngines/ace-music-flash/tree/e7c507fe401262098e96adc219d119c42837139f",
+  "source": "https://github.com/OpenNativeEngines/ace-music-flash/tree/9d0ba10bebd76dfa2fd3a0432421271c5d821c12",
   "engine": "ace-music-flash",
   "backend": "vulkan",
   "target": "windows-x64",

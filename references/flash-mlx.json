@@ -1,5 +1,5 @@
 {
-  "source": "https://github.com/OpenNativeEngines/ace-music-flash-mlx/tree/94a40aa9c49dc9c7cbb5aba2eca9edb9282c89cd",
+  "source": "https://github.com/OpenNativeEngines/ace-music-flash-mlx/tree/2379ae88bb9a02c42881e4d0a6c725ecc1ef2191",
   "engine": "ace-music-flash-mlx",
   "backend": "mlx",
   "target": "macos-arm64",
@@ -15,7 +15,16 @@
       "opt_in": true,
       "opt_in_flag": "--draft",
       "modes": {"text": {}},
-      "options": {},
+      "options": {
+        "dit_precision": {
+          "name": "DiT precision", "status": "draft",
+          "values": ["BF16", "8-bit", "4-bit"], "default": "BF16"
+        },
+        "low_vram": {
+          "name": "Low VRAM", "status": "draft",
+          "values": [false, true], "default": false
+        }
+      },
       "output": {"format": "wav", "encoding": "s24le", "sample_rate_hz": 48000, "channels": 2}
     }
   }

@@ -14,7 +14,16 @@
       "opt_in": true,
       "opt_in_flag": "--draft",
       "modes": {"text": {}},
-      "options": {},
+      "options": {
+        "dit_precision": {
+          "name": "DiT precision", "status": "draft",
+          "values": ["BF16", "8-bit", "4-bit"], "default": "BF16"
+        },
+        "low_vram": {
+          "name": "Low VRAM", "status": "draft",
+          "values": [false, true], "default": false
+        }
+      },
       "output": {"format": "wav", "encoding": "s24le", "sample_rate_hz": 48000, "channels": 2}
     }
   }
